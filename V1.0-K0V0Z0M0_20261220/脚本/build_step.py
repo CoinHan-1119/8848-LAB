@@ -6,7 +6,8 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from brick_lib import DB, brick_series
 
-OUT = '/workspace/fs_brick/out'
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
+os.makedirs(OUT, exist_ok=True)
 CF = 10000.0
 
 
@@ -60,7 +61,7 @@ def main():
         for j in range(1, n):
             if np.isfinite(rlu[j]) and rc[j] >= rlu[j] - 0.005:
                 up_lim[j] = True
-        for i in np.flatnonzero(xg & (kpos > 0) & (kpos != 4) & (kpos <= 5)):
+        for i in np.flatnonzero(xg & ((kpos == 2) | (kpos == 3) | (kpos == 5))):
             if is_st[i] or i < 125 or i + 2 >= n:
                 continue
             skip['base'] += 1
@@ -94,6 +95,9 @@ def main():
         if (nc + 1) % 900 == 0:
             print(nc + 1, len(res), f'{time.time()-t0:.0f}s', flush=True)
     V = pd.DataFrame(res)
+    # 印花税：2023-08-28 前 0.1%，之后 0.05%（按买入日切换）
+    cut = pd.Timestamp('2023-08-28')
+    stamp = np.where(pd.to_datetime(V['buy_date']) < cut, 0.001, 0.0005)
     for slip, tag in ((0.0005, '5'), (0.001, '10')):
         bpx = V['bp'].values * (1 + slip)
         qty = np.floor(CF / bpx / 100) * 100
@@ -101,7 +105,7 @@ def main():
         ab = qty * bpx
         amt_s = qty * sp
         cb = np.maximum(ab * 0.00025, 5.0) + ab * 0.00001
-        cs = np.maximum(amt_s * 0.00025, 5.0) + amt_s * 0.00001 + amt_s * 0.0005
+        cs = np.maximum(amt_s * 0.00025, 5.0) + amt_s * 0.00001 + amt_s * stamp
         V[f'net{tag}'] = (amt_s - cs - ab - cb) / (ab + cb)
         V[f'qty{tag}'] = qty
     n_all = len(V)
