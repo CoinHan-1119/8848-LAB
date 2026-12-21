@@ -75,6 +75,9 @@ def one_stock(code, board, cal):
     out['v'] = v5                                   # 1/3/5 都成立的行用于基准
     out['buy_idx'] = j
     out['cap'] = r['close'].values * r['float_shares'].values   # 流通市值（元），T 日
+    out['pctA'] = c / np.r_[np.nan, c[:-1]] - 1                 # 当日涨幅 = 收盘/昨收−1
+    with np.errstate(invalid='ignore', divide='ignore'):
+        out['bodyB'] = np.abs(c - o) / o                        # 实体高度 = |收−开|/开
 
     # 砖柱第2根
     brick = brick_series(hi, l, c)
