@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2006" height="380" viewBox="0 0 2006 380">
+<rect width="2006" height="380" fill="#0f1419"/>
+<text x="62" y="26" fill="#e6edf3" font-size="15" font-family="sans-serif">实体高度分箱（oy>0）</text>
+<text x="62" y="43" fill="#8b98a5" font-size="11" font-family="sans-serif">池：Z1c 第3根 + 前60日无涨停；持3日；成本 0.288%</text>
+<line x1="62" y1="234.2" x2="1982" y2="234.2" stroke="#3a4653" stroke-width="1" stroke-dasharray="3,3"/>
+<rect x="70.9" y="233.8" width="29.0" height="1.0" fill="#35b37e"/>
+<text x="85" y="229" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.03</text>
+<text x="85" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">0.0~0.5</text>
+<text x="85" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">8049</text>
+<rect x="117.7" y="233.0" width="29.0" height="1.2" fill="#35b37e"/>
+<text x="132" y="228" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.08</text>
+<text x="132" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">0.5~1.0</text>
+<text x="132" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">9173</text>
+<rect x="164.6" y="233.3" width="29.0" height="1.0" fill="#35b37e"/>
+<text x="179" y="228" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.06</text>
+<text x="179" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">1.0~1.5</text>
+<text x="179" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">7844</text>
+<rect x="211.4" y="232.8" width="29.0" height="1.3" fill="#35b37e"/>
+<text x="226" y="228" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.09</text>
+<text x="226" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">1.5~2.0</text>
+<text x="226" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">6087</text>
+<rect x="258.2" y="234.0" width="29.0" height="1.0" fill="#35b37e"/>
+<text x="273" y="229" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.01</text>
+<text x="273" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">2.0~2.5</text>
+<text x="273" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">4279</text>
+<rect x="305.0" y="232.4" width="29.0" height="1.7" fill="#35b37e"/>
+<text x="320" y="227" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.12</text>
+<text x="320" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">2.5~3.0</text>
+<text x="320" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">3251</text>
+<rect x="351.9" y="228.8" width="29.0" height="5.4" fill="#35b37e"/>
+<text x="366" y="224" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.38</text>
+<text x="366" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">3.0~3.5</text>
+<text x="366" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">2360</text>
+<rect x="398.7" y="228.1" width="29.0" height="6.0" fill="#7fc9a4"/>
+<text x="413" y="223" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.42</text>
+<text x="413" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">3.5~4.0</text>
+<text x="413" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">1693</text>
+<text x="413" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="445.5" y="232.8" width="29.0" height="1.4" fill="#7fc9a4"/>
+<text x="460" y="228" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.10</text>
+<text x="460" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">4.0~4.5</text>
+<text x="460" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">1274</text>
+<text x="460" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="492.4" y="216.0" width="29.0" height="18.1" fill="#7fc9a4"/>
+<text x="507" y="211" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+1.27</text>
+<text x="507" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">4.5~5.0</text>
+<text x="507" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">953</text>
+<text x="507" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="539.2" y="225.8" width="29.0" height="8.3" fill="#7fc9a4"/>
+<text x="554" y="221" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.58</text>
+<text x="554" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">5.0~5.5</text>
+<text x="554" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">738</text>
+<text x="554" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="586.0" y="228.7" width="29.0" height="5.4" fill="#7fc9a4"/>
+<text x="601" y="224" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.38</text>
+<text x="601" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">5.5~6.0</text>
+<text x="601" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">525</text>
+<text x="601" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="632.8" y="228.0" width="29.0" height="6.1" fill="#7fc9a4"/>
+<text x="647" y="223" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.43</text>
+<text x="647" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">6.0~6.5</text>
+<text x="647" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">388</text>
+<text x="647" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="679.7" y="225.4" width="29.0" height="8.8" fill="#7fc9a4"/>
+<text x="694" y="220" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.61</text>
+<text x="694" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">6.5~7.0</text>
+<text x="694" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">352</text>
+<text x="694" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="726.5" y="229.5" width="29.0" height="4.6" fill="#7fc9a4"/>
+<text x="741" y="225" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.32</text>
+<text x="741" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">7.0~7.5</text>
+<text x="741" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">255</text>
+<text x="741" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="773.3" y="217.6" width="29.0" height="16.6" fill="#7fc9a4"/>
+<text x="788" y="213" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+1.16</text>
+<text x="788" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">7.5~8.0</text>
+<text x="788" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">194</text>
+<text x="788" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="820.2" y="234.2" width="29.0" height="3.1" fill="#7fc9a4"/>
+<text x="835" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-0.22</text>
+<text x="835" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">8.0~8.5</text>
+<text x="835" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">174</text>
+<text x="835" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="867.0" y="232.7" width="29.0" height="1.4" fill="#7fc9a4"/>
+<text x="882" y="228" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.10</text>
+<text x="882" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">8.5~9.0</text>
+<text x="882" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">150</text>
+<text x="882" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="913.8" y="234.2" width="29.0" height="1.7" fill="#7fc9a4"/>
+<text x="928" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-0.12</text>
+<text x="928" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">9.0~9.5</text>
+<text x="928" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">168</text>
+<text x="928" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="960.7" y="234.2" width="29.0" height="17.3" fill="#7fc9a4"/>
+<text x="975" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-1.21</text>
+<text x="975" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">9.5~10.0</text>
+<text x="975" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">194</text>
+<text x="975" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1007.5" y="234.2" width="29.0" height="17.9" fill="#7fc9a4"/>
+<text x="1022" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-1.25</text>
+<text x="1022" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">10.0~10.5</text>
+<text x="1022" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">155</text>
+<text x="1022" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1054.3" y="234.2" width="29.0" height="27.9" fill="#7fc9a4"/>
+<text x="1069" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-1.95</text>
+<text x="1069" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">10.5~11.0</text>
+<text x="1069" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">85</text>
+<text x="1069" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1101.1" y="234.2" width="29.0" height="6.3" fill="#7fc9a4"/>
+<text x="1116" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-0.44</text>
+<text x="1116" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">11.0~11.5</text>
+<text x="1116" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">58</text>
+<text x="1116" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1148.0" y="234.2" width="29.0" height="17.4" fill="#7fc9a4"/>
+<text x="1162" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-1.22</text>
+<text x="1162" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">11.5~12.0</text>
+<text x="1162" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">44</text>
+<text x="1162" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1194.8" y="234.2" width="29.0" height="34.0" fill="#7fc9a4"/>
+<text x="1209" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-2.38</text>
+<text x="1209" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">12.0~12.5</text>
+<text x="1209" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">21</text>
+<text x="1209" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1241.6" y="192.6" width="29.0" height="41.6" fill="#7fc9a4"/>
+<text x="1256" y="188" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+2.91</text>
+<text x="1256" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">12.5~13.0</text>
+<text x="1256" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">20</text>
+<text x="1256" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1288.5" y="234.2" width="29.0" height="27.1" fill="#7fc9a4"/>
+<text x="1303" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-1.90</text>
+<text x="1303" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">13.0~13.5</text>
+<text x="1303" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">17</text>
+<text x="1303" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1335.3" y="193.4" width="29.0" height="40.7" fill="#7fc9a4"/>
+<text x="1350" y="188" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+2.85</text>
+<text x="1350" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">13.5~14.0</text>
+<text x="1350" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">19</text>
+<text x="1350" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1382.1" y="234.2" width="29.0" height="67.1" fill="#7fc9a4"/>
+<text x="1397" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-4.70</text>
+<text x="1397" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">14.0~14.5</text>
+<text x="1397" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">12</text>
+<text x="1397" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1428.9" y="234.2" width="29.0" height="50.7" fill="#7fc9a4"/>
+<text x="1443" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-3.55</text>
+<text x="1443" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">14.5~15.0</text>
+<text x="1443" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">13</text>
+<text x="1443" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1475.8" y="234.2" width="29.0" height="46.6" fill="#7fc9a4"/>
+<text x="1490" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-3.26</text>
+<text x="1490" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">15.0~15.5</text>
+<text x="1490" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">10</text>
+<text x="1490" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1522.6" y="159.7" width="29.0" height="74.4" fill="#7fc9a4"/>
+<text x="1537" y="155" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+5.21</text>
+<text x="1537" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">15.5~16.0</text>
+<text x="1537" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">8</text>
+<text x="1537" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1569.4" y="234.2" width="29.0" height="35.0" fill="#7fc9a4"/>
+<text x="1584" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-2.45</text>
+<text x="1584" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">16.0~16.5</text>
+<text x="1584" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">10</text>
+<text x="1584" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1616.3" y="47.1" width="29.0" height="187.0" fill="#7fc9a4"/>
+<text x="1631" y="42" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+13.10</text>
+<text x="1631" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">16.5~17.0</text>
+<text x="1631" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">2</text>
+<text x="1631" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1663.1" y="212.4" width="29.0" height="21.7" fill="#7fc9a4"/>
+<text x="1678" y="207" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+1.52</text>
+<text x="1678" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">17.0~17.5</text>
+<text x="1678" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">10</text>
+<text x="1678" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1709.9" y="234.2" width="29.0" height="19.3" fill="#7fc9a4"/>
+<text x="1724" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-1.35</text>
+<text x="1724" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">17.5~18.0</text>
+<text x="1724" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">13</text>
+<text x="1724" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1756.8" y="234.2" width="29.0" height="3.4" fill="#7fc9a4"/>
+<text x="1771" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-0.24</text>
+<text x="1771" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">18.0~18.5</text>
+<text x="1771" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">10</text>
+<text x="1771" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1803.6" y="234.2" width="29.0" height="40.5" fill="#7fc9a4"/>
+<text x="1818" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-2.84</text>
+<text x="1818" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">18.5~19.0</text>
+<text x="1818" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">19</text>
+<text x="1818" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1850.4" y="234.2" width="29.0" height="16.0" fill="#7fc9a4"/>
+<text x="1865" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-1.12</text>
+<text x="1865" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">19.0~19.5</text>
+<text x="1865" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">11</text>
+<text x="1865" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1897.2" y="220.9" width="29.0" height="13.2" fill="#7fc9a4"/>
+<text x="1912" y="216" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">+0.93</text>
+<text x="1912" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">19.5~20.0</text>
+<text x="1912" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">18</text>
+<text x="1912" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<rect x="1944.1" y="234.2" width="29.0" height="18.5" fill="#7fc9a4"/>
+<text x="1959" y="247" fill="#c9d1d9" font-size="9" text-anchor="middle" font-family="sans-serif">-1.29</text>
+<text x="1959" y="316" fill="#8b98a5" font-size="9" text-anchor="middle" font-family="sans-serif">>20</text>
+<text x="1959" y="329" fill="#5c6b7a" font-size="8" text-anchor="middle" font-family="sans-serif">40</text>
+<text x="1959" y="341" fill="#7fc9a4" font-size="8" text-anchor="middle" font-family="sans-serif">样本薄</text>
+<text x="54" y="49" fill="#8b98a5" font-size="9" text-anchor="end" font-family="sans-serif">+13.18%</text>
+<text x="54" y="177" fill="#8b98a5" font-size="9" text-anchor="end" font-family="sans-serif">+4.21%</text>
+<text x="54" y="305" fill="#8b98a5" font-size="9" text-anchor="end" font-family="sans-serif">-4.75%</text>
+<line x1="62" y1="46" x2="62" y2="302" stroke="#3a4653"/>
+<text x="62" y="372" fill="#5c6b7a" font-size="9" font-family="sans-serif"> 纵轴=持3日每笔净收益（已扣 0.288%） 柱下为笔数</text>
+</svg>
