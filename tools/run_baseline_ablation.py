@@ -100,7 +100,10 @@ def one_stock(code, board, cal):
     m_full = m_g2m & ~s_lu & ~s_gap & ~s_dc
     warm = np.arange(n) >= WARM
     base = inwin & warm
+    # 上穿 84（规格卡口径：昨 <84、今 ≥84）
+    m84 = (prevb < 84) & (brick >= 84)
     return {
+        'dates': dates,
         'base': (inwin, out),
         'g2': (base & m_g2, out),
         'g2m': (base & m_g2m, out),
@@ -112,6 +115,10 @@ def one_stock(code, board, cal):
         'D': (base & m_g2 & ~s_dc, out),
         'E': (base & m_g2m, out),
         'F': (base & m_full, out),
+        # Z0/Z1：上穿 84 不限根数 / 上穿 84 且第 2 根红柱；OLD：第 2 根红柱不带 84
+        'L0': (base & m84, out),
+        'L1': (base & m84 & m_g2, out),
+        'OLD': (base & m_g2, out),
     }
 
 
@@ -127,6 +134,8 @@ def main():
             if res is None:
                 continue
             for key, (mask, out) in res.items():
+                if key == 'dates':
+                    continue
                 for h in HOLDS:
                     sel = mask & out[f'v{h}']
                     buf[key][h].append(out[h][sel].astype(np.float32))
