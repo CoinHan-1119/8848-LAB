@@ -115,6 +115,10 @@ def one_stock(code, board, cal):
     base = inwin & warm
     # 上穿 84（规格卡口径：昨 <84、今 ≥84）
     m84 = (prevb < 84) & (brick >= 84)
+    out['gen'] = gen
+    out['brick'] = brick
+    for w_ in (10, 20, 40, 60):
+        out[f'lu{w_}'] = pd.Series(lu_db.astype(float)).rolling(w_).max().shift(1).values > 0
     res = {
         'dates': dates,
         'base': (inwin, out),

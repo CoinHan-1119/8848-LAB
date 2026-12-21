@@ -14,6 +14,23 @@ import sys
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE)
 
+USAGE = """跑变量.py —— 本地变量测试工具（V1.0）。不预设变量清单，跑什么由你指定。
+
+  python tools/跑变量.py --var k_cap    --range 1:20        # 信号日涨幅上限
+  python tools/跑变量.py --var k_window --range 10,20,40,60 # 前 N 日无涨停
+  python tools/跑变量.py --var z_bar    --range 1:8         # 买第几根红柱
+  python tools/跑变量.py --expr "pct <= 3 and body <= 5"    # 自填表达式
+  其它参数：--base z1ck1f|z1c（默认 z1ck1f） --db 数据目录 --out 输出目录
+
+表达式可用列（每行一个信号，持 3 个交易日）：
+  pct   信号日涨幅%（收/昨收−1）      body  实体%（|收−开|/开）
+  brick 砖柱值                        gen   该根是绿转红后第几根
+  cap   流通市值（亿元）              lu10/lu20/lu40/lu60  前 N 日有涨停为 True
+  ret   该笔毛收益%（已按 T+1 开盘买、第 3 日开盘卖算好）
+
+不带参数时什么也不跑。输出 结果/<var>.csv 与 .svg。"""
+
+
 
 def parse_range(text, default):
     if not text:
@@ -26,12 +43,18 @@ def parse_range(text, default):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--var', required=True, choices=['k_cap', 'k_window', 'z_bar'])
+    ap = argparse.ArgumentParser(add_help=False)
+    ap.add_argument('--var', default=None, choices=['k_cap', 'k_window', 'z_bar'])
+    ap.add_argument('--expr', default=None, help='自填过滤表达式，如 "pct <= 3 and body <= 5"')
+    ap.add_argument('--base', default='z1ck1f', choices=['z1ck1f', 'z1c'])
     ap.add_argument('--range', dest='rng', default=None)
     ap.add_argument('--db', default=None, help='A股回测数据库_V1.2 的路径')
     ap.add_argument('--out', default='结果')
+    ap.add_argument('-h', '--help', action='store_true')
     a = ap.parse_args()
+    if a.help or (not a.var and not a.expr):
+        print(USAGE)
+        return
     if a.db:
         os.environ['FS_DB'] = a.db
 
@@ -64,6 +87,38 @@ def main():
                     median=round(float(np.median(s)), 4))
 
     rows, xs = [], []
+    if a.expr:
+        key = 'Z1cK1f' if a.base == 'z1ck1f' else 'Z1c'
+        parts = []
+        for r in res_all:
+            m, o = r[key]
+            sel = m & o['v3']
+            if not sel.any():
+                continue
+            parts.append(pd.DataFrame({
+                'code': r['dates'][sel], 'pct': o['pctA'][sel] * 100,
+                'body': o['bodyB'][sel] * 100, 'brick': o['brick'][sel],
+                'gen': o['gen'][sel], 'cap': o['cap'][sel] / 1e8,
+                'lu10': o['lu10'][sel], 'lu20': o['lu20'][sel],
+                'lu40': o['lu40'][sel], 'lu60': o['lu60'][sel],
+                'ret': o[3][sel]}))
+        d0 = pd.concat(parts, ignore_index=True)
+        try:
+            hit = d0.eval(a.expr)
+        except Exception as e:
+            print('表达式出错:', e)
+            return
+        s = stat(d0.loc[hit, 'ret'])
+        print('基准:', key, '筛前', len(d0), '筛后', s['n'])
+        rows = [dict(group=a.expr, **s)]
+        cols = ['group', 'n', 'win_rate', 'gross_mean', 'net_mean', 'median']
+        df = pd.DataFrame(rows)[cols]
+        os.makedirs(a.out, exist_ok=True)
+        p = os.path.join(a.out, 'expr.csv')
+        df.to_csv(p, index=False, encoding='utf-8')
+        print(df.to_string(index=False))
+        print('已输出:', p)
+        return
     if a.var == 'z_bar':
         bars = parse_range(a.rng, list(range(1, 9)))
         for n in bars:
