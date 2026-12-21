@@ -19,6 +19,7 @@ USAGE = """跑变量.py —— 本地变量测试工具（V1.0）。不预设变
   python tools/跑变量.py --var k_cap    --range 1:20        # 信号日涨幅上限
   python tools/跑变量.py --var k_window --range 10,20,40,60 # 前 N 日无涨停
   python tools/跑变量.py --var z_bar    --range 1:8         # 买第几根红柱
+  python tools/跑变量.py --var pct_bin  --range 1           # 按信号日涨幅分箱（每 1% 一箱）
   python tools/跑变量.py --expr "pct <= 3 and body <= 5"    # 自填表达式
   其它参数：--base z1ck1f|z1c（默认 z1ck1f） --db 数据目录 --out 输出目录
 
@@ -44,7 +45,7 @@ def parse_range(text, default):
 
 def main():
     ap = argparse.ArgumentParser(add_help=False)
-    ap.add_argument('--var', default=None, choices=['k_cap', 'k_window', 'z_bar'])
+    ap.add_argument('--var', default=None, choices=['k_cap', 'k_window', 'z_bar', 'pct_bin'])
     ap.add_argument('--expr', default=None, help='自填过滤表达式，如 "pct <= 3 and body <= 5"')
     ap.add_argument('--base', default='z1ck1f', choices=['z1ck1f', 'z1c'])
     ap.add_argument('--range', dest='rng', default=None)
@@ -87,6 +88,37 @@ def main():
                     median=round(float(np.median(s)), 4))
 
     rows, xs = [], []
+    if a.var == 'pct_bin':
+        step = parse_range(a.rng, [1])[0]
+        key = 'Z1cK1f' if a.base == 'z1ck1f' else 'Z1c'
+        R, P = [], []
+        for r in res_all:
+            m, o = r[key]
+            sel = m & o['v3']
+            if sel.any():
+                R.append(o[3][sel])
+                P.append(o['pctA'][sel] * 100)
+        R, P = np.concatenate(R), np.concatenate(P)
+        ok = np.isfinite(R) & np.isfinite(P)
+        R, P = R[ok], P[ok]
+        edges = list(range(0, 21, step))            # 0,step,...,20
+        idx = np.searchsorted(np.array(edges), P, side='left')   # ≤0→0, (0,step]→1, ...
+        brow = []
+        for k in range(len(edges) + 1):
+            lo = float('-inf') if k == 0 else edges[k - 1]
+            hi = float('inf') if k == len(edges) else edges[k]
+            s = stat(R[idx == k])
+            brow.append(dict(bin_low=lo, bin_high=hi, **s))
+        df = pd.DataFrame(brow)[['bin_low', 'bin_high', 'n', 'win_rate',
+                                 'gross_mean', 'net_mean', 'median']]
+        os.makedirs(a.out, exist_ok=True)
+        csv_path = os.path.join(a.out, 'pct_bin.csv')
+        df.to_csv(csv_path, index=False, encoding='utf-8')
+        print(df.to_string(index=False))
+        svg_path = os.path.join(a.out, 'pct_bin.svg')
+        draw_bins(df, svg_path)
+        print('已输出:', csv_path, svg_path)
+        return
     if a.expr:
         key = 'Z1cK1f' if a.base == 'z1ck1f' else 'Z1c'
         parts = []
@@ -172,6 +204,41 @@ def main():
     svg_path = os.path.join(a.out, f'{a.var}.svg')
     draw(df, xcol, xlab, svg_path, a.var)
     print('已输出:', csv_path, svg_path)
+
+
+def draw_bins(df, path):
+    W, H = 820, 380
+    pl, pr, pt, pb = 64, 24, 46, 64
+    pw, ph = W - pl - pr, H - pt - pb
+    vals = df['net_mean'].values
+    vmin, vmax = min(0.0, vals.min()), max(1e-6, vals.max())
+    rng = (vmax - vmin) or 1
+    gw = pw / len(df)
+    bw = gw * 0.72
+    sy = lambda v: pt + ph - (v - vmin) / rng * ph
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+           f'font-family="PingFang SC, Microsoft YaHei, sans-serif">',
+           f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+           f'<text x="{pl}" y="24" font-size="14" fill="#111">pct_bin · 持 3 日每笔净收益（扣 0.288%）</text>']
+    for v in (vmin, vmax):
+        out.append(f'<line x1="{pl}" y1="{sy(v):.1f}" x2="{pl+pw}" y2="{sy(v):.1f}" stroke="#e6eaef" stroke-dasharray="3 3"/>')
+        out.append(f'<text x="{pl-8}" y="{sy(v)+4:.1f}" font-size="10.5" fill="#57606a" text-anchor="end">{v:.2f}%</text>')
+    out.append(f'<line x1="{pl}" y1="{sy(0):.1f}" x2="{pl+pw}" y2="{sy(0):.1f}" stroke="#c9d1d9"/>')
+    for i, r in enumerate(df.itertuples()):
+        cx = pl + gw * (i + 0.5)
+        y0, y1 = sy(0), sy(r.net_mean)
+        top, hh = min(y0, y1), abs(y1 - y0)
+        out.append(f'<rect x="{cx-bw/2:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{hh:.1f}" '
+                   f'fill="#1f6feb" rx="1.5"/>')
+        lab = '≤0' if i == 0 else ('>20' if i == len(df) - 1 else f'{int(r.bin_low)}')
+        out.append(f'<text x="{cx:.1f}" y="{H-pb+16:.1f}" font-size="9.5" fill="#57606a" '
+                   f'text-anchor="middle">{lab}</text>')
+        out.append(f'<text x="{cx:.1f}" y="{H-pb+30:.1f}" font-size="9" fill="#8a94a0" '
+                   f'text-anchor="middle">{r.n//1000}k</text>')
+    out.append(f'<text x="{pl+pw/2:.1f}" y="{H-12}" font-size="10.5" fill="#57606a" '
+               f'text-anchor="middle">信号日涨幅区间（%）</text>')
+    out.append('</svg>')
+    open(path, 'w', encoding='utf-8').write('\n'.join(out))
 
 
 def draw(df, xcol, xlab, path, title):
