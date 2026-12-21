@@ -102,7 +102,7 @@ def one_stock(code, board, cal):
     base = inwin & warm
     # 上穿 84（规格卡口径：昨 <84、今 ≥84）
     m84 = (prevb < 84) & (brick >= 84)
-    return {
+    res = {
         'dates': dates,
         'base': (inwin, out),
         'g2': (base & m_g2, out),
@@ -121,7 +121,12 @@ def one_stock(code, board, cal):
         'L1': (base & m84 & m_g2, out),
         'L2': (base & m84 & (gen == 3) & np.isfinite(brick), out),
         'OLD': (base & m_g2, out),
+        # 砖形图第几根：Z0 = 任意根，Z1a..Z1h = 上穿 84 那一根正好是第 1..8 根
+        'Z0': (base & m84, out),
     }
+    for k in range(1, 9):
+        res['Z1' + chr(96 + k)] = (base & m84 & (gen == k) & np.isfinite(brick), out)
+    return res
 
 
 def main():
@@ -136,7 +141,7 @@ def main():
             if res is None:
                 continue
             for key, (mask, out) in res.items():
-                if key == 'dates':
+                if key not in buf:
                     continue
                 for h in HOLDS:
                     sel = mask & out[f'v{h}']
