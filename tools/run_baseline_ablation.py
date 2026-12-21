@@ -94,6 +94,12 @@ def one_stock(code, board, cal):
                      ).rolling(60).max().shift(1).values > 0
     s_gap = pd.Series((o > np.r_[np.nan, hi[:-1]]).astype(float)).rolling(60).max().shift(1).values > 0
     s_dc = pd.Series(dc.astype(float)).rolling(60).max().shift(1).values > 0
+    # 前 10 个交易日（T-10~T-1）有无涨停：库内 limit_up 口径 与 板块阈值口径
+    lu_db = r['limit_up'].values.astype(bool)
+    lu_thr = np.where(np.isfinite(np.r_[np.nan, c[:-1]]),
+                      c / np.r_[np.nan, c[:-1]] - 1 >= BOARD_THR[board], False)
+    s_ludb10 = pd.Series(lu_db.astype(float)).rolling(10).max().shift(1).values > 0
+    s_luthr10 = pd.Series(lu_thr.astype(float)).rolling(10).max().shift(1).values > 0
 
     m_g2 = (gen == 2) & np.isfinite(brick)
     m_g2m = m_g2 & below10 & conv
@@ -123,6 +129,9 @@ def one_stock(code, board, cal):
         'OLD': (base & m_g2, out),
         # 砖形图第几根：Z0 = 任意根，Z1a..Z1h = 上穿 84 那一根正好是第 1..8 根
         'Z0': (base & m84, out),
+        # K 维：Z1c 上加「前 10 日无涨停」，库内 limit_up 口径 / 板块阈值口径
+        'Z1cK1a': (base & m84 & (gen == 3) & np.isfinite(brick) & ~s_ludb10, out),
+        'Z1cK1a_thr': (base & m84 & (gen == 3) & np.isfinite(brick) & ~s_luthr10, out),
     }
     for k in range(1, 9):
         res['Z1' + chr(96 + k)] = (base & m84 & (gen == k) & np.isfinite(brick), out)
