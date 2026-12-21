@@ -132,6 +132,10 @@ def main():
     pos = {d: i for i, d in enumerate(cal)}
     df = collect(cal)
     print('信号笔数', len(df), '交易日', df['T'].nunique())
+    df.to_parquet('/tmp/sig_z1ck1f.parquet')
+    first2 = df.groupby('T').head(2)['ret']
+    print('诊断: 全样本均值 %.4f%% | 每日前2笔(按代码) %.4f%% | 每日前2笔胜率 %.2f%%'
+          % (df['ret'].mean(), first2.mean(), 100 * (first2 > 0).mean()))
     rows = []
     for how, name in (('fifo', '先到先买'), ('cap', '流通市值最小'), ('random', '随机10次中位')):
         if how == 'random':
@@ -142,6 +146,12 @@ def main():
         else:
             tr, eq = simulate(df, cal, how)
             agg = metrics(tr, eq, cal, pos)
+            if how == 'fifo':
+                print('持仓诊断: 均值 %.4f%% 最小 %.2f%% p1 %.2f p5 %.2f <-20%%的笔数 %d 期末净值 %.3f'
+                      % (tr['ret'].mean(), tr['ret'].min(), tr['ret'].quantile(.01),
+                         tr['ret'].quantile(.05), int((tr['ret'] < -20).sum()), eq.iloc[-1]))
+                print('最差5天:', ((tr.assign(p=tr['ret'] * W).groupby('sell')['p'].sum()) / 100)
+                      .nsmallest(5).round(4).to_dict())
         agg['method'] = name
         rows.append(agg)
     dfu, equ = unconstrained(df, cal)
