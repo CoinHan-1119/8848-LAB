@@ -116,8 +116,10 @@ def one_stock(code, board, cal):
         'E': (base & m_g2m, out),
         'F': (base & m_full, out),
         # Z0/Z1：上穿 84 不限根数 / 上穿 84 且第 2 根红柱；OLD：第 2 根红柱不带 84
+        # L2 = 上穿 84 且第 3 根红柱
         'L0': (base & m84, out),
         'L1': (base & m84 & m_g2, out),
+        'L2': (base & m84 & (gen == 3) & np.isfinite(brick), out),
         'OLD': (base & m_g2, out),
     }
 
