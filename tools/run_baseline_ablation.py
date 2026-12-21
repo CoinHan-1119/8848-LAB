@@ -69,8 +69,12 @@ def one_stock(code, board, cal):
         with np.errstate(invalid='ignore', divide='ignore'):
             out[hd] = (o[k] / o[j] - 1.0) * 100
         out[f'v{hd}'] = v
+        if hd == 3:
+            out['sell_idx3'] = k
     v5 = out['v5']
     out['v'] = v5                                   # 1/3/5 都成立的行用于基准
+    out['buy_idx'] = j
+    out['cap'] = r['close'].values * r['float_shares'].values   # 流通市值（元），T 日
 
     # 砖柱第2根
     brick = brick_series(hi, l, c)
