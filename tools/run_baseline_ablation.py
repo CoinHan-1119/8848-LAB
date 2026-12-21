@@ -133,6 +133,10 @@ def one_stock(code, board, cal):
         'Z1cK1a': (base & m84 & (gen == 3) & np.isfinite(brick) & ~s_ludb10, out),
         'Z1cK1a_thr': (base & m84 & (gen == 3) & np.isfinite(brick) & ~s_luthr10, out),
     }
+    # 窗口阶梯：前 N 个交易日无涨停（库内 limit_up），N = 10/20/40/60
+    for win_, lab_ in ((10, 'Z1cK1b'), (20, 'Z1cK1c'), (40, 'Z1cK1d'), (60, 'Z1cK1f')):
+        ok_w = pd.Series(lu_db.astype(float)).rolling(win_).max().shift(1).values == 0
+        res[lab_] = (base & m84 & (gen == 3) & np.isfinite(brick) & ok_w, out)
     for k in range(1, 9):
         res['Z1' + chr(96 + k)] = (base & m84 & (gen == k) & np.isfinite(brick), out)
     return res

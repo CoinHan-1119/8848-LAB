@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="780" height="400" fill="#ffffff"/>
+<text x="62" y="26" font-size="15" fill="#111">持 3 日净收益（扣 0.288%）· 前 N 日无涨停</text>
+<line x1="62" y1="314.0" x2="756" y2="314.0" stroke="#eef1f4" stroke-dasharray="3 3"/>
+<text x="54" y="318.0" font-size="11" fill="#57606a" text-anchor="end">0.00%</text>
+<line x1="62" y1="181.0" x2="756" y2="181.0" stroke="#eef1f4" stroke-dasharray="3 3"/>
+<text x="54" y="185.0" font-size="11" fill="#57606a" text-anchor="end">0.09%</text>
+<line x1="62" y1="48.0" x2="756" y2="48.0" stroke="#eef1f4" stroke-dasharray="3 3"/>
+<text x="54" y="52.0" font-size="11" fill="#57606a" text-anchor="end">0.17%</text>
+<line x1="62" y1="314.0" x2="756" y2="314.0" stroke="#c9d1d9"/>
+<rect x="95.3" y="167.0" width="72.2" height="147.0" fill="#1f6feb" rx="2"/>
+<text x="131.4" y="161.0" font-size="11" fill="#24292f" text-anchor="middle">+0.0941%</text>
+<text x="131.4" y="336.0" font-size="11.5" fill="#24292f" text-anchor="middle">不加过滤</text>
+<text x="131.4" y="354.0" font-size="10.5" fill="#57606a" text-anchor="middle">n=100,162</text>
+<rect x="234.1" y="138.7" width="72.2" height="175.3" fill="#1f6feb" rx="2"/>
+<text x="270.2" y="132.7" font-size="11" fill="#24292f" text-anchor="middle">+0.1122%</text>
+<text x="270.2" y="336.0" font-size="11.5" fill="#24292f" text-anchor="middle">前 10 日无涨停</text>
+<text x="270.2" y="354.0" font-size="10.5" fill="#57606a" text-anchor="middle">n=91,986</text>
+<rect x="372.9" y="111.9" width="72.2" height="202.1" fill="#1f6feb" rx="2"/>
+<text x="409.0" y="105.9" font-size="11" fill="#24292f" text-anchor="middle">+0.1294%</text>
+<text x="409.0" y="336.0" font-size="11.5" fill="#24292f" text-anchor="middle">前 20 日无涨停</text>
+<text x="409.0" y="354.0" font-size="10.5" fill="#57606a" text-anchor="middle">n=84,283</text>
+<rect x="511.7" y="58.3" width="72.2" height="255.7" fill="#1f6feb" rx="2"/>
+<text x="547.8" y="52.3" font-size="11" fill="#24292f" text-anchor="middle">+0.1637%</text>
+<text x="547.8" y="336.0" font-size="11.5" fill="#24292f" text-anchor="middle">前 40 日无涨停</text>
+<text x="547.8" y="354.0" font-size="10.5" fill="#57606a" text-anchor="middle">n=72,861</text>
+<rect x="650.5" y="48.0" width="72.2" height="266.0" fill="#1f6feb" rx="2"/>
+<text x="686.6" y="42.0" font-size="11" fill="#24292f" text-anchor="middle">+0.1703%</text>
+<text x="686.6" y="336.0" font-size="11.5" fill="#24292f" text-anchor="middle">前 60 日无涨停</text>
+<text x="686.6" y="354.0" font-size="10.5" fill="#57606a" text-anchor="middle">n=64,057</text>
+</svg>
