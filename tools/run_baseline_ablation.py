@@ -99,11 +99,19 @@ def one_stock(code, board, cal):
     m_g2m = m_g2 & below10 & conv
     m_full = m_g2m & ~s_lu & ~s_gap & ~s_dc
     warm = np.arange(n) >= WARM
+    base = inwin & warm
     return {
         'base': (inwin, out),
-        'g2': (inwin & warm & m_g2, out),
-        'g2m': (inwin & warm & m_g2m, out),
-        'full': (inwin & warm & m_full, out),
+        'g2': (base & m_g2, out),
+        'g2m': (base & m_g2m, out),
+        'full': (base & m_full, out),
+        # 阶梯：A 裸信号 / B 加无涨停 / C 加无跳空 / D 加无死叉 / E 加白线收敛 / F 全加
+        'A': (base & m_g2, out),
+        'B': (base & m_g2 & ~s_lu, out),
+        'C': (base & m_g2 & ~s_gap, out),
+        'D': (base & m_g2 & ~s_dc, out),
+        'E': (base & m_g2m, out),
+        'F': (base & m_full, out),
     }
 
 
