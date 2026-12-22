@@ -147,10 +147,10 @@ def main():
                 sig_excluded += 1
                 continue
             if susp_all[p1]:
+                # 严格只顺延一次：只看 T+1 之后紧邻的这一个交易日；
+                # 若该日仍停牌或缺失，直接剔除，不再往后找。
                 p2 = p1 + 1
-                while p2 < n_all and susp_all[p2]:
-                    p2 += 1
-                if p2 >= n_all:
+                if p2 >= n_all or susp_all[p2]:
                     sig_excluded += 1
                     continue
                 p1 = p2
