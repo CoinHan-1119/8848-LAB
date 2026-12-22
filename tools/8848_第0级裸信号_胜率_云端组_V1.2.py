@@ -222,6 +222,14 @@ def main():
     print("saved:", SUMMARY_OUT)
     print("saved:", YEARLY_OUT)
 
+    # 复制到共享目录，供仓库侧入库
+    import shutil
+    os.makedirs(SHARED_OUT, exist_ok=True)
+    for src in (SUMMARY_OUT, YEARLY_OUT):
+        dst = os.path.join(SHARED_OUT, os.path.basename(src))
+        shutil.copyfile(src, dst)
+        print("copied:", dst)
+
 
 if __name__ == "__main__":
     main()
