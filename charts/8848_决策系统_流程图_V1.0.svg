@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <rect width="1100" height="590" fill="#0f1419"/>
+
+  <text x="40" y="42" fill="#e6edf3" font-size="20" font-weight="600">A股决策系统：从选股到买卖信号</text>
+  <text x="40" y="68" fill="#8b949e" font-size="13">模块只走约定接口 · 新策略过五关才可上线</text>
+
+  <!-- main flow -->
+  <rect x="40" y="110" width="170" height="84" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="125" y="143" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">数据层</text>
+  <text x="125" y="167" fill="#8b949e" font-size="12" text-anchor="middle">行情 · 日历 · 可交易标记</text>
+
+  <rect x="250" y="110" width="170" height="84" rx="8" fill="#161b22" stroke="#35b37e"/>
+  <text x="335" y="143" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">策略层（插件）</text>
+  <text x="335" y="167" fill="#8b949e" font-size="12" text-anchor="middle">K6a · 可单独替换</text>
+
+  <rect x="460" y="110" width="170" height="84" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="545" y="143" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">信号层</text>
+  <text x="545" y="167" fill="#8b949e" font-size="12" text-anchor="middle">候选 → 买卖清单</text>
+
+  <rect x="670" y="110" width="170" height="84" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="755" y="143" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">执行层</text>
+  <text x="755" y="167" fill="#8b949e" font-size="12" text-anchor="middle">开盘买 · 9:30–9:37 卖</text>
+
+  <rect x="880" y="110" width="170" height="84" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="965" y="143" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">监控记录层</text>
+  <text x="965" y="167" fill="#8b949e" font-size="12" text-anchor="middle">台账 · 对账 · 告警</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#6e7681"/>
+    </marker>
+  </defs>
+
+  <line x1="210" y1="152" x2="244" y2="152" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="420" y1="152" x2="454" y2="152" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="630" y1="152" x2="664" y2="152" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="840" y1="152" x2="874" y2="152" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- UI layer -->
+  <rect x="360" y="252" width="400" height="62" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="560" y="279" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">界面层（5 个主界面）</text>
+  <text x="560" y="300" fill="#8b949e" font-size="12" text-anchor="middle">今日 · 持仓 · 策略 · 台账 · 体检｜仪表最左</text>
+
+  <polyline points="965,194 965,283 766,283" fill="none" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="975" y="238" fill="#8b949e" font-size="11">只读</text>
+
+  <line x1="755" y1="252" x2="755" y2="200" stroke="#6e7681" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="766" y="230" fill="#8b949e" font-size="11">确认 / 启停</text>
+
+  <!-- gate -->
+  <text x="40" y="372" fill="#e6edf3" font-size="15" font-weight="600">策略准入闸门（任一关不过，不许上线）</text>
+
+  <rect x="40" y="392" width="170" height="64" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="125" y="420" fill="#e6edf3" font-size="13" text-anchor="middle">1 规格报批</text>
+  <text x="125" y="441" fill="#8b949e" font-size="11" text-anchor="middle">用户批了才跑</text>
+
+  <rect x="230" y="392" width="170" height="64" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="315" y="420" fill="#e6edf3" font-size="13" text-anchor="middle">2 双轨对账</text>
+  <text x="315" y="441" fill="#8b949e" font-size="11" text-anchor="middle">本地 = 云端</text>
+
+  <rect x="420" y="392" width="170" height="64" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="505" y="420" fill="#e6edf3" font-size="13" text-anchor="middle">3 手册门槛</text>
+  <text x="505" y="441" fill="#8b949e" font-size="11" text-anchor="middle">超额 · t · 分档 · 净</text>
+
+  <rect x="610" y="392" width="170" height="64" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="695" y="420" fill="#e6edf3" font-size="13" text-anchor="middle">4 考试期</text>
+  <text x="695" y="441" fill="#8b949e" font-size="11" text-anchor="middle">冻结版本 · 每周一</text>
+
+  <rect x="800" y="392" width="170" height="64" rx="8" fill="#161b22" stroke="#35b37e"/>
+  <text x="885" y="420" fill="#e6edf3" font-size="13" text-anchor="middle">5 小仓实盘</text>
+  <text x="885" y="441" fill="#8b949e" font-size="11" text-anchor="middle">用户拍板才开</text>
+
+  <line x1="210" y1="424" x2="224" y2="424" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="400" y1="424" x2="414" y2="424" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="590" y1="424" x2="604" y2="424" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="780" y1="424" x2="794" y2="424" stroke="#6e7681" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="970" y1="424" x2="1004" y2="424" stroke="#35b37e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1012" y="429" fill="#35b37e" font-size="12">上线</text>
+
+  <!-- footer -->
+  <text x="40" y="520" fill="#c9d1d9" font-size="13">T 日盘后出信号 → T+1 09:30 开盘买 → 持 3 个交易日 → T+4 09:30–9:37 卖</text>
+  <text x="40" y="548" fill="#8b949e" font-size="12">4 万本金 · 一只 2 万 · 每 3 天一批 2 只 · 回测成本 0.288% / 实盘成本 0.213% 分开算</text>
+</svg>
