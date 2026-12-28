@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-28 12:31:22",
+  "data_db": "/trae/shared/agv2_164df6cf15939cd0bae5390379969983c90b36d0/data_lib_v1.3/A股回测数据库_V1.2",
+  "stock_count": 5564,
+  "calendar_days": 1931,
+  "baseline_signals": 146236,
+  "test_signals": 143869,
+  "tier_nan": 0,
+  "missing_turnover_stocks": 244,
+  "param_dependent": true,
+  "sign_flip": {
+    "红": false,
+    "橘": false,
+    "黄": false,
+    "青": false,
+    "绿": false
+  },
+  "monotonic_12": 0,
+  "red_green_same": false,
+  "judge": {
+    "0213": {
+      "rule1": false,
+      "rule2": false,
+      "rule3": false,
+      "pass_all": false,
+      "k5_gross_excess_mean": -0.0005210909839974121,
+      "k5_gross_t": -1.0385434894661354,
+      "k5_net_excess_mean": -0.002651090983997412,
+      "k5_net_t": -5.283670924973356,
+      "oos_k5_gross_excess_mean": -7.118697038374715e-06,
+      "mono": false,
+      "tier_k5": [
+        -0.002087505453586455,
+        -0.005164618109237514,
+        -0.00248747061544628,
+        -0.0015570467339465976,
+        -0.0018804738937582808
+      ]
+    },
+    "0288": {
+      "rule1": false,
+      "rule2": false,
+      "rule3": false,
+      "pass_all": false,
+      "k5_gross_excess_mean": -0.0005210909839974121,
+      "k5_gross_t": -1.0385434894661354,
+      "k5_net_excess_mean": -0.003401090983997411,
+      "k5_net_t": -6.778434106489983,
+      "oos_k5_gross_excess_mean": -7.118697038374715e-06,
+      "mono": false,
+      "tier_k5": [
+        -0.002837505453586454,
+        -0.005914618109237513,
+        -0.0032374706154462795,
+        -0.0023070467339465976,
+        -0.0026304738937582804
+      ]
+    }
+  },
+  "final": "死"
+}
