@@ -188,13 +188,14 @@ def summarize(V, end_date):
     # 最大连续亏损按卖出完成先后（sell_date, code）排序统计；净收益=0 视为中断
     S = S.sort_values(['sell_date', 'code']).reset_index(drop=True)
     net = S['net'].values
+    pend = V[(V['status'] == 'pending') & (V['date'] <= np.datetime64(end_date))]
     return dict(
         笔数=int(len(S)),
         胜率=float((net > 0).mean()) if len(S) else None,
         每笔净收益=float(net.mean()) if len(S) else None,
         毛收益=float(S['gross'].mean()) if len(S) else None,
         最大连续亏损=max_consecutive_losses(net),
-        待结算=int((V['status'] == 'pending').sum()),
+        待结算=int(len(pend)),
     )
 
 
@@ -207,10 +208,15 @@ def week_bounds(day):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--week', default=None, help='本周周一，YYYY-MM-DD，默认取今天')
+    ap.add_argument('--since', default=None, help='补跑区间起点 YYYY-MM-DD，默认不列')
+    ap.add_argument('--expect-last', default=None,
+                    help='数据应到的最新交易日，默认本周一前一个周五')
     ap.add_argument('--baseline-check', action='store_true')
     args = ap.parse_args()
 
     week_start, week_end = week_bounds(args.week or pd.Timestamp.today().strftime('%Y-%m-%d'))
+    expect_last = (pd.Timestamp(args.expect_last) if args.expect_last
+                   else week_start - pd.Timedelta(days=3))
 
     inst = load_codes()
     name_map = dict(zip(inst['code'], inst['name']))
@@ -241,10 +247,10 @@ def main():
     cal = pd.to_datetime(cal)
     data_end = cal.max()
     week_days = cal[(cal >= week_start) & (cal <= week_end)]
-    complete = (data_end >= week_end)
+    complete = (data_end >= expect_last)
 
     print(f'数据最后交易日：{data_end.date()}；本周日历内交易日：'
-          f'{[str(x.date()) for x in week_days]}', flush=True)
+          f'{[str(x.date()) for x in week_days]}；应到 {expect_last.date()}', flush=True)
 
     # 本周信号（只取本周）
     W = V[(V['date'] >= np.datetime64(week_start)) & (V['date'] <= np.datetime64(week_end))]
@@ -258,6 +264,23 @@ def main():
                     else round(float(r.get('buy_px_raw', r['buy_px'])), 4)),
             status=r['status'], reason=r['reason']))
 
+    # 补跑区间信号
+    backfill_rows = []
+    if args.since:
+        since = pd.Timestamp(args.since)
+        B = V[(V['date'] >= np.datetime64(since)) & (V['date'] <= np.datetime64(data_end))]
+        for _, r in B.sort_values(['date', 'code']).iterrows():
+            backfill_rows.append(dict(
+                date=str(pd.Timestamp(r['date']).date()), code=r['code'], name=r['name'],
+                buy_date=(str(pd.Timestamp(r['buy_date']).date())
+                          if isinstance(r.get('buy_date'), pd.Timestamp) else ''),
+                buy_px=(None if pd.isna(r.get('buy_px_raw', r.get('buy_px')))
+                        else round(float(r.get('buy_px_raw', r['buy_px'])), 4)),
+                sell_date=(str(pd.Timestamp(r['sell_date']).date())
+                           if isinstance(r.get('sell_date'), pd.Timestamp) else ''),
+                net=(None if pd.isna(r.get('net')) else round(float(r['net']) * 100, 4)),
+                status=r['status'], reason=r['reason']))
+
     # 累计成绩（截至本周，只算已结算；历史窗口从 2019-01-01 起）
     H = V[V['date'] >= np.datetime64(STAMP_START)].copy()
     cum = summarize(H, week_end)
@@ -268,36 +291,41 @@ def main():
     result = dict(
         generated_at=pd.Timestamp.now().strftime('%Y-%m-%d %H:%M:%S'),
         week_start=str(week_start.date()), week_end=str(week_end.date()),
-        data_end=str(data_end.date()),
+        data_end=str(data_end.date()), expect_last=str(expect_last.date()),
         data_complete=bool(complete),
         week_trading_days=[str(x.date()) for x in week_days],
         week_signals=week_rows,
+        backfill_start=(str(pd.Timestamp(args.since).date()) if args.since else None),
+        backfill_signals=backfill_rows,
         cumulative=cum,
         baseline_window=hist,
         pending=[dict(code=r['code'], name=r['name'],
                       date=str(pd.Timestamp(r['date']).date()),
-                      buy_date=str(pd.Timestamp(r['buy_date']).date()),
-                      buy_px=round(float(r['buy_px_raw']), 4))
-                 for _, r in H[H['status'] == 'pending'].iterrows()],
+                      buy_date=(str(pd.Timestamp(r['buy_date']).date())
+                                if isinstance(r.get('buy_date'), pd.Timestamp) else None),
+                      buy_px=(None if pd.isna(r.get('buy_px_raw', np.nan))
+                              else round(float(r['buy_px_raw']), 4)))
+                 for _, r in H[(H['status'] == 'pending')
+                               & (H['date'] <= np.datetime64(week_end))].iterrows()],
         official_baseline=dict(笔数=3933, 胜率=0.4831, 每笔净收益=0.012106),
         params=dict(warmup=WARMUP, cost=COST, kpos=KPOS, cross=CROSS, hold=HOLD),
     )
     result['reconcile_3933'] = dict(
-        已结算=cum['笔数'], 待结算=cum['待结算'],
-        可成交合计=int(cum['笔数'] + cum['待结算']),
-        差=3933 - int(cum['笔数'] + cum['待结算']),
+        已结算=hist['笔数'], 待结算=hist['待结算'],
+        可成交合计=int(hist['笔数'] + hist['待结算']),
+        差=3933 - int(hist['笔数'] + hist['待结算']),
     )
     with open(os.path.join(OUT, '考试版周报数据.json'), 'w', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
-    print(f'\n本周信号 {len(week_rows)} 条；累计 {cum["笔数"]:,} 笔，'
+    print(f'\n本周信号 {len(week_rows)} 条；补跑 {len(backfill_rows)} 条；累计 {cum["笔数"]:,} 笔，'
           f'胜率 {cum["胜率"] * 100:.2f}%，每笔净 {cum["每笔净收益"] * 100:+.4f}%，'
-          f'最大连续亏损 {cum["最大连续亏损"]} 笔')
+          f'最大连续亏损 {cum["最大连续亏损"]} 笔，待结算 {cum["待结算"]}')
     print('JSON：' + os.path.join(OUT, '考试版周报数据.json'))
     if args.baseline_check:
-        fillable = cum['笔数'] + cum['待结算']
+        fillable = hist['笔数'] + hist['待结算']
         ok = (fillable == 3933)
-        print(f'基线核对：已结算 {cum["笔数"]:,} + 待结算 {cum["待结算"]} = {fillable:,} 笔 → '
+        print(f'基线核对：已结算 {hist["笔数"]:,} + 待结算 {hist["待结算"]} = {fillable:,} 笔 → '
               f'{"与 3,933 笔可成交基线一致" if ok else "与 3,933 笔不一致"}')
 
 
